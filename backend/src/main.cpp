@@ -1,4 +1,3 @@
-
 #include "crow.h"
 
 int main()
@@ -8,7 +7,10 @@ int main()
     CROW_ROUTE(app, "/api/health")
     ([]()
     {
-        return crow::response(200, "ProjectileLab Backend is running!");
+        crow::json::wvalue res;
+        res["status"] = "ok";
+        res["message"] = "ProjectileLab Backend is running!";
+        return crow::response(200, res);
     });
 
     app.port(8080).multithreaded().run();

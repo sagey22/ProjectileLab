@@ -1,5 +1,4 @@
-
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 
 const problems = Array.from({ length: 50 }, (_, index) => ({
@@ -13,6 +12,14 @@ function App() {
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState('All')
   const [selectedProblem, setSelectedProblem] = useState(null)
+  const [backendOk, setBackendOk] = useState(null)
+
+  useEffect(() => {
+    fetch('/api/health')
+      .then((res) => res.json())
+      .then((data) => setBackendOk(data.status === 'ok'))
+      .catch(() => setBackendOk(false))
+  }, [])
 
   const filteredProblems = problems.filter((problem) => {
     const matchesSearch = problem.title.toLowerCase().includes(search.toLowerCase())
@@ -56,7 +63,25 @@ function App() {
             <span className="breadcrumb">Workspace / Dashboard</span>
             <h1>Dashboard</h1>
           </div>
-          <div className="user-avatar">S</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '14px' }}>
+              <span
+                style={{
+                  width: 10,
+                  height: 10,
+                  borderRadius: '50%',
+                  background:
+                    backendOk === null ? '#94a3b8' : backendOk ? '#22c55e' : '#ef4444',
+                }}
+              />
+              {backendOk === null
+                ? 'Checking...'
+                : backendOk
+                  ? 'Backend connected'
+                  : 'Backend offline'}
+            </span>
+            <div className="user-avatar">S</div>
+          </div>
         </header>
 
         <section className="welcome">
