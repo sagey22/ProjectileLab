@@ -1,0 +1,23 @@
+
+# Dependencies
+frontend/node_modules/
+
+# Build files
+backend/build/
+
+# Database files
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Environment files
+.env
+.env.*
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
