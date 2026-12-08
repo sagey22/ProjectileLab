@@ -1,12 +1,17 @@
 import { useState, useEffect } from 'react'
 import './App.css'
+import ProblemPage from './pages/ProblemPage'
+import { readyProblems } from './data/problems'
 
-const problems = Array.from({ length: 50 }, (_, index) => ({
-  id: index + 1,
-  title: `Problem ${String(index + 1).padStart(2, '0')}`,
-  topic: 'Projectile Motion',
-  level: ['Beginner', 'Intermediate', 'Advanced'][index % 3],
-}))
+// Textbook problems 3.1 to 3.50. A problem is clickable once its data is set up
+// in src/data/problems.js; the rest show "Coming soon".
+const problems = Array.from({ length: 50 }, (_, index) => {
+  const code = `3.${index + 1}`
+  const ready = readyProblems.find((p) => p.code === code)
+  return ready
+    ? { ...ready, id: index + 1, ready: true }
+    : { id: index + 1, code, title: `Problem ${code}`, topic: 'Coming soon', level: null, ready: false }
+})
 
 function App() {
   const [search, setSearch] = useState('')
@@ -22,7 +27,7 @@ function App() {
   }, [])
 
   const filteredProblems = problems.filter((problem) => {
-    const matchesSearch = problem.title.toLowerCase().includes(search.toLowerCase())
+    const matchesSearch = `${problem.code} ${problem.title}`.toLowerCase().includes(search.toLowerCase())
     const matchesFilter = filter === 'All' || problem.level === filter
 
     return matchesSearch && matchesFilter
@@ -42,7 +47,7 @@ function App() {
         <p className="nav-label">MENU</p>
 
         <nav>
-          <button className="nav-item active">▦ Dashboard</button>
+          <button className={`nav-item ${selectedProblem ? '' : 'active'}`} onClick={() => setSelectedProblem(null)}>▦ Dashboard</button>
           <button className="nav-item">◎ Problems</button>
           <button className="nav-item">⌁ Simulation</button>
           <button className="nav-item">◷ Progress</button>
@@ -60,8 +65,8 @@ function App() {
       <main className="main-content">
         <header className="topbar">
           <div>
-            <span className="breadcrumb">Workspace / Dashboard</span>
-            <h1>Dashboard</h1>
+            <span className="breadcrumb">{selectedProblem ? `Workspace / Problems / ${selectedProblem.code}` : 'Workspace / Dashboard'}</span>
+            <h1>{selectedProblem ? `Problem ${selectedProblem.code}` : 'Dashboard'}</h1>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <span style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '14px' }}>
@@ -84,6 +89,10 @@ function App() {
           </div>
         </header>
 
+        {selectedProblem ? (
+          <ProblemPage key={selectedProblem.code} problem={selectedProblem} onBack={() => setSelectedProblem(null)} />
+        ) : (
+          <>
         <section className="welcome">
           <div>
             <span className="eyebrow">WELCOME TO PROJECTILELAB</span>
@@ -154,23 +163,24 @@ function App() {
           <div className="problem-grid">
             {filteredProblems.map((problem) => (
               <button
-                className="problem-card"
+                className={`problem-card ${problem.ready ? '' : 'pp-soon'}`}
                 key={problem.id}
+                disabled={!problem.ready}
                 onClick={() => setSelectedProblem(problem)}
               >
                 <div className="card-top">
-                  <span className="problem-number">
-                    {String(problem.id).padStart(2, '0')}
-                  </span>
-                  <span className={`level ${problem.level.toLowerCase()}`}>
-                    {problem.level}
-                  </span>
+                  <span className="problem-number">{problem.code}</span>
+                  {problem.ready ? (
+                    <span className={`level ${problem.level.toLowerCase()}`}>{problem.level}</span>
+                  ) : (
+                    <span className="pp-soon-tag">Coming soon</span>
+                  )}
                 </div>
                 <h3>{problem.title}</h3>
-                <p>{problem.topic}</p>
+                <p>{problem.ready ? problem.category : problem.topic}</p>
                 <div className="card-footer">
-                  <span>View problem</span>
-                  <span>→</span>
+                  <span>{problem.ready ? 'Open problem' : 'Not available yet'}</span>
+                  <span>{problem.ready ? '→' : ''}</span>
                 </div>
               </button>
             ))}
@@ -183,30 +193,7 @@ function App() {
           )}
         </section>
 
-        {selectedProblem && (
-          <div className="modal-backdrop" onClick={() => setSelectedProblem(null)}>
-            <div className="problem-modal" onClick={(event) => event.stopPropagation()}>
-              <button
-                className="close-button"
-                onClick={() => setSelectedProblem(null)}
-              >
-                ×
-              </button>
-              <span className="eyebrow">PROJECTILE MOTION</span>
-              <h2>{selectedProblem.title}</h2>
-              <p>
-                Problem details and given values will be added here.
-                You will be able to solve the problem and view its
-                step-by-step solution.
-              </p>
-              <button
-                className="primary-button"
-                onClick={() => setSelectedProblem(null)}
-              >
-                Back to dashboard
-              </button>
-            </div>
-          </div>
+          </>
         )}
       </main>
     </div>
