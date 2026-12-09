@@ -1,0 +1,1670 @@
+{
+  "version": 1,
+  "problems": [
+    {
+      "code": "3.1",
+      "number": 1,
+      "title": "Problem 3.1",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.2",
+      "number": 2,
+      "title": "Problem 3.2",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.3",
+      "number": 3,
+      "title": "Problem 3.3",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.4",
+      "number": 4,
+      "title": "Problem 3.4",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.5",
+      "number": 5,
+      "title": "Problem 3.5",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.6",
+      "number": 6,
+      "title": "Problem 3.6",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.7",
+      "number": 7,
+      "title": "Problem 3.7",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.8",
+      "number": 8,
+      "title": "Problem 3.8",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.9",
+      "number": 9,
+      "title": "Book Sliding Off a Table",
+      "level": "Beginner",
+      "category": "Projectile motion",
+      "type": "projectile",
+      "mode": "flightTime",
+      "ready": true,
+      "summary": "A physics book slides off the edge of a horizontal tabletop at a known speed and takes a known time to reach the floor. Find the height of the table and where the book lands, then its velocity just before impact.",
+      "note": "The graph-drawing part of the book problem is replaced by the interactive plot.",
+      "bookText": "",
+      "fields": [
+        {
+          "key": "v0",
+          "label": "Initial speed",
+          "symbol": "v_0",
+          "unit": "m/s",
+          "decimals": 1,
+          "short": "v₀"
+        },
+        {
+          "key": "angle",
+          "label": "Launch angle",
+          "symbol": "\\theta",
+          "unit": "°",
+          "decimals": 1,
+          "short": "θ"
+        },
+        {
+          "key": "T",
+          "label": "Time in the air",
+          "symbol": "T",
+          "unit": "s",
+          "decimals": 3,
+          "short": "T"
+        },
+        {
+          "key": "g",
+          "label": "Gravitational acceleration",
+          "symbol": "g",
+          "unit": "m/s²",
+          "decimals": 2,
+          "short": "g"
+        }
+      ],
+      "defaults": {
+        "v0": 1.1,
+        "angle": 0,
+        "T": 0.35,
+        "g": 9.8
+      },
+      "asks": [
+        "Height of the tabletop above the floor",
+        "Horizontal distance from the table's edge to where the book lands",
+        "Horizontal and vertical velocity components, speed, and direction just before it reaches the floor"
+      ],
+      "find": [
+        "launchHeight",
+        "range",
+        "vx",
+        "finalVy",
+        "finalSpeed",
+        "finalAngle"
+      ]
+    },
+    {
+      "code": "3.10",
+      "number": 10,
+      "title": "Diver and the Ledge",
+      "level": "Intermediate",
+      "category": "Projectile motion",
+      "type": "projectile",
+      "mode": "horizontalSpeed",
+      "ready": true,
+      "summary": "A swimmer runs off the top of a cliff and leaps horizontally. A narrow ledge sticks out at the bottom. Find the least speed she needs when leaving the top so that she lands beyond the ledge.",
+      "note": "The swimmer's weight is given in the book but is not needed.",
+      "bookText": "",
+      "fields": [
+        {
+          "key": "hStart",
+          "label": "Height of the starting point",
+          "symbol": "y_{\\text{start}}",
+          "unit": "m",
+          "decimals": 2,
+          "short": "y_start"
+        },
+        {
+          "key": "hEnd",
+          "label": "Height of the landing point",
+          "symbol": "y_{\\text{end}}",
+          "unit": "m",
+          "decimals": 1,
+          "short": "y_end"
+        },
+        {
+          "key": "X",
+          "label": "Horizontal distance",
+          "symbol": "X",
+          "unit": "m",
+          "decimals": 2,
+          "short": "X"
+        },
+        {
+          "key": "g",
+          "label": "Gravitational acceleration",
+          "symbol": "g",
+          "unit": "m/s²",
+          "decimals": 2,
+          "short": "g"
+        }
+      ],
+      "defaults": {
+        "hStart": 9,
+        "hEnd": 0,
+        "X": 1.75,
+        "g": 9.8
+      },
+      "asks": [
+        "Minimum horizontal speed at the top of the cliff so that she just misses the ledge"
+      ],
+      "find": [
+        "launchSpeed"
+      ]
+    },
+    {
+      "code": "3.11",
+      "number": 11,
+      "title": "Two Crickets and a Cliff",
+      "level": "Intermediate",
+      "category": "Projectile motion",
+      "type": "projectile",
+      "mode": "flightTime",
+      "ready": true,
+      "summary": "Two crickets jump from the top of a cliff. One simply drops and takes a known time to reach the ground. The other jumps horizontally at a known speed. Find how far from the base of the cliff the second one lands.",
+      "note": "Both crickets start with no vertical velocity, so they are in the air for the same time. The book gives the speed as 95.0 cm/s; it is entered here as 0.950 m/s.",
+      "bookText": "",
+      "fields": [
+        {
+          "key": "v0",
+          "label": "Initial speed",
+          "symbol": "v_0",
+          "unit": "m/s",
+          "decimals": 3,
+          "short": "v₀"
+        },
+        {
+          "key": "angle",
+          "label": "Launch angle",
+          "symbol": "\\theta",
+          "unit": "°",
+          "decimals": 1,
+          "short": "θ"
+        },
+        {
+          "key": "T",
+          "label": "Time in the air",
+          "symbol": "T",
+          "unit": "s",
+          "decimals": 2,
+          "short": "T"
+        },
+        {
+          "key": "g",
+          "label": "Gravitational acceleration",
+          "symbol": "g",
+          "unit": "m/s²",
+          "decimals": 2,
+          "short": "g"
+        }
+      ],
+      "defaults": {
+        "v0": 0.95,
+        "angle": 0,
+        "T": 3.5,
+        "g": 9.8
+      },
+      "asks": [
+        "Horizontal distance from the base of the cliff to where the second cricket lands"
+      ],
+      "find": [
+        "range"
+      ]
+    },
+    {
+      "code": "3.12",
+      "number": 12,
+      "title": "Quarterback's Pass",
+      "level": "Intermediate",
+      "category": "Projectile motion",
+      "type": "projectile",
+      "mode": "components",
+      "ready": true,
+      "summary": "A football is thrown with known horizontal and upward velocity components. Find the time to reach the highest point, how high that is, how long the ball is in the air, and how far it travels horizontally.",
+      "note": "Compare the total time in the air with the time to the highest point. The graph-drawing part of the book problem is replaced by the interactive plot.",
+      "bookText": "",
+      "fields": [
+        {
+          "key": "vx",
+          "label": "Horizontal velocity component",
+          "symbol": "v_x",
+          "unit": "m/s",
+          "decimals": 1,
+          "short": "vₓ"
+        },
+        {
+          "key": "vy0",
+          "label": "Initial vertical velocity component",
+          "symbol": "v_{0y}",
+          "unit": "m/s",
+          "decimals": 1,
+          "short": "v₀ᵧ"
+        },
+        {
+          "key": "h0",
+          "label": "Initial height",
+          "symbol": "y_0",
+          "unit": "m",
+          "decimals": 1,
+          "short": "y₀"
+        },
+        {
+          "key": "g",
+          "label": "Gravitational acceleration",
+          "symbol": "g",
+          "unit": "m/s²",
+          "decimals": 2,
+          "short": "g"
+        }
+      ],
+      "defaults": {
+        "vx": 20,
+        "vy0": 12,
+        "h0": 0,
+        "g": 9.8
+      },
+      "asks": [
+        "Time to reach the highest point",
+        "Height of that point above the throw",
+        "Time for the ball to return to its original level",
+        "Horizontal distance traveled in that time"
+      ],
+      "find": [
+        "timeToMaxHeight",
+        "riseAboveLaunch",
+        "timeOfFlight",
+        "range"
+      ]
+    },
+    {
+      "code": "3.13",
+      "number": 13,
+      "title": "Leaping the River",
+      "level": "Intermediate",
+      "category": "Projectile motion",
+      "type": "projectile",
+      "mode": "horizontalSpeed",
+      "ready": true,
+      "summary": "A car finds the bridge washed out and tries to jump the river. The road where it takes off is higher than the far bank. Find the speed it needs to just clear the river and its speed when it lands.",
+      "note": "",
+      "bookText": "",
+      "fields": [
+        {
+          "key": "hStart",
+          "label": "Height of the starting point",
+          "symbol": "y_{\\text{start}}",
+          "unit": "m",
+          "decimals": 1,
+          "short": "y_start"
+        },
+        {
+          "key": "hEnd",
+          "label": "Height of the landing point",
+          "symbol": "y_{\\text{end}}",
+          "unit": "m",
+          "decimals": 1,
+          "short": "y_end"
+        },
+        {
+          "key": "X",
+          "label": "Horizontal distance",
+          "symbol": "X",
+          "unit": "m",
+          "decimals": 1,
+          "short": "X"
+        },
+        {
+          "key": "g",
+          "label": "Gravitational acceleration",
+          "symbol": "g",
+          "unit": "m/s²",
+          "decimals": 2,
+          "short": "g"
+        }
+      ],
+      "defaults": {
+        "hStart": 21.3,
+        "hEnd": 1.8,
+        "X": 61,
+        "g": 9.8
+      },
+      "asks": [
+        "Speed at takeoff needed to just clear the river",
+        "Speed just before landing on the far side"
+      ],
+      "find": [
+        "launchSpeed",
+        "finalSpeed"
+      ]
+    },
+    {
+      "code": "3.14",
+      "number": 14,
+      "title": "The Froghopper's Record Jump",
+      "level": "Beginner",
+      "category": "Projectile motion",
+      "type": "projectile",
+      "mode": "maxHeightAngle",
+      "ready": true,
+      "summary": "A froghopper leaps at a known angle and reaches a known maximum height above level ground. Find its takeoff speed and the horizontal distance it covers.",
+      "note": "The height is entered in meters (58.7 cm = 0.587 m).",
+      "bookText": "",
+      "fields": [
+        {
+          "key": "H",
+          "label": "Maximum height",
+          "symbol": "H",
+          "unit": "m",
+          "decimals": 3,
+          "short": "H"
+        },
+        {
+          "key": "angle",
+          "label": "Launch angle",
+          "symbol": "\\theta",
+          "unit": "°",
+          "decimals": 1,
+          "short": "θ"
+        },
+        {
+          "key": "g",
+          "label": "Gravitational acceleration",
+          "symbol": "g",
+          "unit": "m/s²",
+          "decimals": 2,
+          "short": "g"
+        }
+      ],
+      "defaults": {
+        "H": 0.587,
+        "angle": 58,
+        "g": 9.8
+      },
+      "asks": [
+        "Takeoff speed of the leap",
+        "Horizontal distance covered by the leap"
+      ],
+      "find": [
+        "launchSpeed",
+        "range"
+      ]
+    },
+    {
+      "code": "3.15",
+      "number": 15,
+      "title": "A Ball Rolling Off a Table on Planet X",
+      "level": "Intermediate",
+      "category": "Projectile motion",
+      "type": "projectile",
+      "mode": "rangeRatio",
+      "ready": true,
+      "summary": "A ball rolls off a table inside a starship on earth and lands a certain distance from the foot of the table. On Planet X, with the same table and the same speed, it lands 2.76 times as far. Find the acceleration due to gravity on Planet X.",
+      "note": "The answer does not depend on the speed or table height. They are only used to draw the two paths so you can compare them. The exact value is 1.286 m/s², which rounds to 1.29.",
+      "bookText": "",
+      "fields": [
+        {
+          "key": "ratio",
+          "label": "Range ratio (Planet X ÷ earth)",
+          "symbol": "D_X/D",
+          "unit": "",
+          "decimals": 2,
+          "short": "ratio"
+        },
+        {
+          "key": "g",
+          "label": "Gravity on earth",
+          "symbol": "g",
+          "unit": "m/s²",
+          "decimals": 2,
+          "short": "g"
+        },
+        {
+          "key": "v0",
+          "label": "Speed off the table (for the graph only)",
+          "symbol": "v_0",
+          "unit": "m/s",
+          "decimals": 1,
+          "short": "v₀"
+        },
+        {
+          "key": "hStart",
+          "label": "Table height (for the graph only)",
+          "symbol": "y_{\\text{start}}",
+          "unit": "m",
+          "decimals": 1,
+          "short": "y_start"
+        }
+      ],
+      "defaults": {
+        "ratio": 2.76,
+        "g": 9.8,
+        "v0": 3,
+        "hStart": 1.5
+      },
+      "asks": [
+        "Acceleration due to gravity on Planet X"
+      ],
+      "find": [
+        "gPlanet"
+      ]
+    },
+    {
+      "code": "3.16",
+      "number": 16,
+      "title": "Shell Fired From Level Ground",
+      "level": "Beginner",
+      "category": "Projectile motion",
+      "type": "projectile",
+      "mode": "launch",
+      "ready": true,
+      "summary": "A shell is fired from level ground at a given speed and angle. Find the components of its initial velocity, the time to reach its highest point, its maximum height, and how far from the firing point it lands.",
+      "note": "The last part of the book problem (acceleration and velocity at the highest point) is not included yet.",
+      "bookText": "",
+      "fields": [
+        {
+          "key": "v0",
+          "label": "Initial speed",
+          "symbol": "v_0",
+          "unit": "m/s",
+          "decimals": 1,
+          "short": "v₀"
+        },
+        {
+          "key": "angle",
+          "label": "Launch angle",
+          "symbol": "\\theta",
+          "unit": "°",
+          "decimals": 1,
+          "short": "θ"
+        },
+        {
+          "key": "h0",
+          "label": "Initial height",
+          "symbol": "y_0",
+          "unit": "m",
+          "decimals": 1,
+          "short": "y₀"
+        },
+        {
+          "key": "g",
+          "label": "Gravitational acceleration",
+          "symbol": "g",
+          "unit": "m/s²",
+          "decimals": 2,
+          "short": "g"
+        }
+      ],
+      "defaults": {
+        "v0": 50,
+        "angle": 60,
+        "h0": 0,
+        "g": 9.8
+      },
+      "asks": [
+        "Horizontal and vertical components of the initial velocity",
+        "Time to reach the highest point",
+        "Maximum height above the ground",
+        "Horizontal distance traveled before landing"
+      ],
+      "find": [
+        "vx",
+        "vy0",
+        "timeToMaxHeight",
+        "maxHeight",
+        "range"
+      ]
+    },
+    {
+      "code": "3.17",
+      "number": 17,
+      "title": "Baseball Passing a Height Twice",
+      "level": "Intermediate",
+      "category": "Projectile motion",
+      "type": "projectile",
+      "mode": "launch",
+      "ready": true,
+      "summary": "A baseball leaves the bat at a known speed and angle. It passes through a certain height once on the way up and once on the way down. Find both times, the velocity components at each, and the velocity when it returns to bat level.",
+      "note": "The landing level is the launch level (initial height 0).",
+      "bookText": "",
+      "fields": [
+        {
+          "key": "v0",
+          "label": "Initial speed",
+          "symbol": "v_0",
+          "unit": "m/s",
+          "decimals": 1,
+          "short": "v₀"
+        },
+        {
+          "key": "angle",
+          "label": "Launch angle",
+          "symbol": "\\theta",
+          "unit": "°",
+          "decimals": 1,
+          "short": "θ"
+        },
+        {
+          "key": "h0",
+          "label": "Initial height",
+          "symbol": "y_0",
+          "unit": "m",
+          "decimals": 1,
+          "short": "y₀"
+        },
+        {
+          "key": "g",
+          "label": "Gravitational acceleration",
+          "symbol": "g",
+          "unit": "m/s²",
+          "decimals": 2,
+          "short": "g"
+        },
+        {
+          "key": "yTarget",
+          "label": "Target height",
+          "symbol": "y",
+          "unit": "m",
+          "decimals": 1,
+          "short": "y"
+        }
+      ],
+      "defaults": {
+        "v0": 30,
+        "angle": 36.9,
+        "h0": 0,
+        "g": 9.8,
+        "yTarget": 10
+      },
+      "asks": [
+        "The two times at which the ball is at the target height",
+        "Horizontal and vertical velocity components at each of those times",
+        "Speed and direction when the ball returns to the level it left the bat"
+      ],
+      "find": [
+        "timeAtHeightUp",
+        "timeAtHeightDown",
+        "vx",
+        "vyAtHeightUp",
+        "vyAtHeightDown",
+        "finalSpeed",
+        "finalAngle"
+      ]
+    },
+    {
+      "code": "3.18",
+      "number": 18,
+      "title": "Shot Put Release",
+      "level": "Beginner",
+      "category": "Projectile motion",
+      "type": "projectile",
+      "mode": "flightTime",
+      "ready": true,
+      "summary": "A shot putter releases the shot above the ground at a known speed and angle, and it lands a known time later. Find the velocity components at the start and end, how far it was thrown, and how high above the ground it was released.",
+      "note": "The acceleration part, the question about the range formula, and the graphs are not included; the plot replaces the graphs.",
+      "bookText": "",
+      "fields": [
+        {
+          "key": "v0",
+          "label": "Initial speed",
+          "symbol": "v_0",
+          "unit": "m/s",
+          "decimals": 1,
+          "short": "v₀"
+        },
+        {
+          "key": "angle",
+          "label": "Launch angle",
+          "symbol": "\\theta",
+          "unit": "°",
+          "decimals": 1,
+          "short": "θ"
+        },
+        {
+          "key": "T",
+          "label": "Time in the air",
+          "symbol": "T",
+          "unit": "s",
+          "decimals": 2,
+          "short": "T"
+        },
+        {
+          "key": "g",
+          "label": "Gravitational acceleration",
+          "symbol": "g",
+          "unit": "m/s²",
+          "decimals": 2,
+          "short": "g"
+        }
+      ],
+      "defaults": {
+        "v0": 12,
+        "angle": 51,
+        "T": 2.08,
+        "g": 9.8
+      },
+      "asks": [
+        "Velocity components at the beginning and end of the flight",
+        "Horizontal distance the shot was thrown",
+        "Height above the ground when it was released"
+      ],
+      "find": [
+        "vx",
+        "vy0",
+        "finalVy",
+        "range",
+        "launchHeight"
+      ]
+    },
+    {
+      "code": "3.19",
+      "number": 19,
+      "title": "Win the Prize",
+      "level": "Intermediate",
+      "category": "Projectile motion",
+      "type": "projectile",
+      "mode": "launch",
+      "ready": true,
+      "summary": "A quarter is tossed at a known speed and angle and lands in a dish on a shelf a known horizontal distance away. Find the height of the shelf above the hand and the vertical velocity of the coin just before it lands in the dish.",
+      "note": "The graph continues down to the launch level; the coin actually lands in the dish at the height found.",
+      "bookText": "",
+      "fields": [
+        {
+          "key": "v0",
+          "label": "Initial speed",
+          "symbol": "v_0",
+          "unit": "m/s",
+          "decimals": 1,
+          "short": "v₀"
+        },
+        {
+          "key": "angle",
+          "label": "Launch angle",
+          "symbol": "\\theta",
+          "unit": "°",
+          "decimals": 1,
+          "short": "θ"
+        },
+        {
+          "key": "h0",
+          "label": "Initial height",
+          "symbol": "y_0",
+          "unit": "m",
+          "decimals": 1,
+          "short": "y₀"
+        },
+        {
+          "key": "g",
+          "label": "Gravitational acceleration",
+          "symbol": "g",
+          "unit": "m/s²",
+          "decimals": 2,
+          "short": "g"
+        },
+        {
+          "key": "xTarget",
+          "label": "Horizontal distance",
+          "symbol": "x",
+          "unit": "m",
+          "decimals": 1,
+          "short": "x"
+        }
+      ],
+      "defaults": {
+        "v0": 6.4,
+        "angle": 60,
+        "h0": 0,
+        "g": 9.8,
+        "xTarget": 2.1
+      },
+      "asks": [
+        "Height of the shelf above the point where the quarter leaves the hand",
+        "Vertical component of the quarter's velocity just before it lands"
+      ],
+      "find": [
+        "heightAtX",
+        "vyAtX"
+      ]
+    },
+    {
+      "code": "3.20",
+      "number": 20,
+      "title": "Dart and Monkey",
+      "level": "Intermediate",
+      "category": "Projectile motion",
+      "type": "projectile",
+      "mode": "monkeyDart",
+      "ready": true,
+      "summary": "A dart gun is aimed straight at a monkey hanging in a tree. The monkey lets go at the instant the dart is fired. Find where the dart and monkey meet for different dart speeds, and what happens if the dart is too slow.",
+      "note": "Try the three speeds from the book: 12.0, 8.0 and 4.0 m/s. At 4.0 m/s the dart and the monkey both reach the ground before they meet.",
+      "bookText": "",
+      "fields": [
+        {
+          "key": "v0",
+          "label": "Initial speed of the dart",
+          "symbol": "v_0",
+          "unit": "m/s",
+          "decimals": 1,
+          "short": "v₀"
+        },
+        {
+          "key": "angle",
+          "label": "Departure angle",
+          "symbol": "\\theta",
+          "unit": "°",
+          "decimals": 1,
+          "short": "θ"
+        },
+        {
+          "key": "X",
+          "label": "Horizontal distance to the monkey",
+          "symbol": "X",
+          "unit": "m",
+          "decimals": 2,
+          "short": "X"
+        },
+        {
+          "key": "g",
+          "label": "Gravitational acceleration",
+          "symbol": "g",
+          "unit": "m/s²",
+          "decimals": 2,
+          "short": "g"
+        }
+      ],
+      "defaults": {
+        "v0": 12,
+        "angle": 42,
+        "X": 3,
+        "g": 9.8
+      },
+      "asks": [
+        "Initial height of the monkey above the gun",
+        "Time for the dart to reach the monkey",
+        "Height above the ground where they meet (or whether they meet at all)"
+      ],
+      "find": [
+        "monkeyHeight",
+        "timeToMonkey",
+        "meetHeight"
+      ]
+    },
+    {
+      "code": "3.21",
+      "number": 21,
+      "title": "Rock Thrown From a Roof",
+      "level": "Intermediate",
+      "category": "Projectile motion",
+      "type": "projectile",
+      "mode": "launch",
+      "ready": true,
+      "summary": "A person on the roof of a building throws a rock at a given speed and angle above the horizontal. Find how high the rock rises above the roof, how fast it is moving just before it hits the ground, and how far from the base of the building it lands.",
+      "note": "The graph-sketching part of the book problem is replaced by the interactive plot.",
+      "bookText": "",
+      "fields": [
+        {
+          "key": "v0",
+          "label": "Initial speed",
+          "symbol": "v_0",
+          "unit": "m/s",
+          "decimals": 1,
+          "short": "v₀"
+        },
+        {
+          "key": "angle",
+          "label": "Launch angle",
+          "symbol": "\\theta",
+          "unit": "°",
+          "decimals": 1,
+          "short": "θ"
+        },
+        {
+          "key": "h0",
+          "label": "Initial height",
+          "symbol": "y_0",
+          "unit": "m",
+          "decimals": 1,
+          "short": "y₀"
+        },
+        {
+          "key": "g",
+          "label": "Gravitational acceleration",
+          "symbol": "g",
+          "unit": "m/s²",
+          "decimals": 2,
+          "short": "g"
+        }
+      ],
+      "defaults": {
+        "v0": 30,
+        "angle": 33,
+        "h0": 15,
+        "g": 9.8
+      },
+      "asks": [
+        "Maximum height of the rock above the roof",
+        "Speed of the rock just before it hits the ground",
+        "Horizontal distance from the base of the building to the landing point"
+      ],
+      "find": [
+        "riseAboveLaunch",
+        "finalSpeed",
+        "range"
+      ]
+    },
+    {
+      "code": "3.22",
+      "number": 22,
+      "title": "Firehose Stream",
+      "level": "Beginner",
+      "category": "Projectile motion",
+      "type": "projectile",
+      "mode": "angleFromDistanceTime",
+      "ready": true,
+      "summary": "Firefighters aim a hose at a burning building a known distance away. The water leaves the hose at a known speed and takes a known time to reach the building. Find the angle of the hose, the speed and acceleration of the water at its highest point, and the height and speed where it hits the building.",
+      "note": "The end of the hose is at ground level.",
+      "bookText": "",
+      "fields": [
+        {
+          "key": "v0",
+          "label": "Initial speed",
+          "symbol": "v_0",
+          "unit": "m/s",
+          "decimals": 1,
+          "short": "v₀"
+        },
+        {
+          "key": "X",
+          "label": "Horizontal distance",
+          "symbol": "X",
+          "unit": "m",
+          "decimals": 2,
+          "short": "X"
+        },
+        {
+          "key": "T",
+          "label": "Time to reach the target",
+          "symbol": "T",
+          "unit": "s",
+          "decimals": 2,
+          "short": "T"
+        },
+        {
+          "key": "g",
+          "label": "Gravitational acceleration",
+          "symbol": "g",
+          "unit": "m/s²",
+          "decimals": 2,
+          "short": "g"
+        }
+      ],
+      "defaults": {
+        "v0": 25,
+        "X": 45,
+        "T": 3,
+        "g": 9.8
+      },
+      "asks": [
+        "Angle of elevation of the hose",
+        "Speed and acceleration of the water at the highest point of its path",
+        "Height above the ground where the water strikes the building, and its speed just before it hits"
+      ],
+      "find": [
+        "launchAngle",
+        "speedAtPeak",
+        "accelAtPeak",
+        "heightAtT",
+        "speedAtT"
+      ]
+    },
+    {
+      "code": "3.23",
+      "number": 23,
+      "title": "Stone Thrown From a Descending Balloon",
+      "level": "Intermediate",
+      "category": "Projectile motion",
+      "type": "projectile",
+      "mode": "balloonStone",
+      "ready": true,
+      "summary": "A balloon descends at a steady speed. A person in its basket throws a stone sideways, perpendicular to the balloon's path, and it hits the ground a known time later. Find how high the balloon was, how high it is when the stone lands, how far the stone is from the basket, and the stone's velocity as seen from the basket and from the ground.",
+      "note": "The masses in the book problem are not needed. The horizontal velocity is the same for the person in the basket and for someone on the ground; only the vertical velocity differs.",
+      "bookText": "",
+      "fields": [
+        {
+          "key": "balloonSpeed",
+          "label": "Speed of the descending balloon",
+          "symbol": "v_b",
+          "unit": "m/s",
+          "decimals": 1,
+          "short": "v_b"
+        },
+        {
+          "key": "vRel",
+          "label": "Speed of the stone relative to the basket",
+          "symbol": "v_{\\text{rel}}",
+          "unit": "m/s",
+          "decimals": 1,
+          "short": "v_rel"
+        },
+        {
+          "key": "T",
+          "label": "Time the stone is in the air",
+          "symbol": "T",
+          "unit": "s",
+          "decimals": 2,
+          "short": "T"
+        },
+        {
+          "key": "g",
+          "label": "Gravitational acceleration",
+          "symbol": "g",
+          "unit": "m/s²",
+          "decimals": 2,
+          "short": "g"
+        }
+      ],
+      "defaults": {
+        "balloonSpeed": 20,
+        "vRel": 15,
+        "T": 6,
+        "g": 9.8
+      },
+      "asks": [
+        "Height of the balloon when the stone is thrown",
+        "Height of the balloon when the stone hits the ground",
+        "Distance from the stone to the basket at the instant it lands",
+        "Horizontal and vertical velocity components just before landing, as seen from the basket and from the ground"
+      ],
+      "find": [
+        "launchHeight",
+        "balloonHeightAtHit",
+        "distanceFromBasket",
+        "vx",
+        "vyInBasketFrame",
+        "finalVy"
+      ]
+    },
+    {
+      "code": "3.24",
+      "number": 24,
+      "title": "Problem 3.24",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.25",
+      "number": 25,
+      "title": "Problem 3.25",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.26",
+      "number": 26,
+      "title": "Problem 3.26",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.27",
+      "number": 27,
+      "title": "Problem 3.27",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.28",
+      "number": 28,
+      "title": "Problem 3.28",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.29",
+      "number": 29,
+      "title": "Problem 3.29",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.30",
+      "number": 30,
+      "title": "Problem 3.30",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.31",
+      "number": 31,
+      "title": "Problem 3.31",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.32",
+      "number": 32,
+      "title": "Problem 3.32",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.33",
+      "number": 33,
+      "title": "Problem 3.33",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.34",
+      "number": 34,
+      "title": "Problem 3.34",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.35",
+      "number": 35,
+      "title": "Problem 3.35",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.36",
+      "number": 36,
+      "title": "Problem 3.36",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.37",
+      "number": 37,
+      "title": "Problem 3.37",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.38",
+      "number": 38,
+      "title": "Problem 3.38",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.39",
+      "number": 39,
+      "title": "Problem 3.39",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.40",
+      "number": 40,
+      "title": "Problem 3.40",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.41",
+      "number": 41,
+      "title": "Problem 3.41",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.42",
+      "number": 42,
+      "title": "Problem 3.42",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.43",
+      "number": 43,
+      "title": "Problem 3.43",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.44",
+      "number": 44,
+      "title": "Problem 3.44",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.45",
+      "number": 45,
+      "title": "Problem 3.45",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.46",
+      "number": 46,
+      "title": "Problem 3.46",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    },
+    {
+      "code": "3.47",
+      "number": 47,
+      "title": "Test Rocket on an Incline",
+      "level": "Advanced",
+      "category": "Projectile motion",
+      "type": "projectile",
+      "mode": "inclineLaunch",
+      "ready": true,
+      "summary": "A test rocket speeds up from rest along a sloping ramp. At the instant it leaves the top of the ramp the engines shut off and it moves only under gravity. Find the greatest height it reaches above the ground and how far from the bottom of the ramp (point A) it lands.",
+      "note": "Point A is at ground level at the bottom of the incline.",
+      "bookText": "",
+      "fields": [
+        {
+          "key": "L",
+          "label": "Length of the incline",
+          "symbol": "L",
+          "unit": "m",
+          "decimals": 1,
+          "short": "L"
+        },
+        {
+          "key": "a",
+          "label": "Acceleration along the incline",
+          "symbol": "a",
+          "unit": "m/s²",
+          "decimals": 2,
+          "short": "a"
+        },
+        {
+          "key": "alpha",
+          "label": "Incline angle",
+          "symbol": "\\alpha",
+          "unit": "°",
+          "decimals": 1,
+          "short": "α"
+        },
+        {
+          "key": "g",
+          "label": "Gravitational acceleration",
+          "symbol": "g",
+          "unit": "m/s²",
+          "decimals": 2,
+          "short": "g"
+        }
+      ],
+      "defaults": {
+        "L": 200,
+        "a": 1.25,
+        "alpha": 35,
+        "g": 9.8
+      },
+      "asks": [
+        "Maximum height above the ground that the rocket reaches",
+        "Greatest horizontal distance of the rocket beyond point A"
+      ],
+      "find": [
+        "maxHeight",
+        "distanceFromA"
+      ]
+    },
+    {
+      "code": "3.48",
+      "number": 48,
+      "title": "Martian Long Jump",
+      "level": "Intermediate",
+      "category": "Projectile motion",
+      "type": "projectile",
+      "mode": "gravityScaling",
+      "ready": true,
+      "summary": "An athlete does a long jump on earth, spending a certain time in the air, reaching a certain height, and covering a certain distance. If she jumps in exactly the same way on Mars, where gravity is weaker, how do these three quantities compare with their earth values?",
+      "note": "The answer does not depend on the jump itself. The speed and angle are only used to draw both jumps on the graph.",
+      "bookText": "",
+      "fields": [
+        {
+          "key": "gRatio",
+          "label": "Gravity ratio (Mars ÷ earth)",
+          "symbol": "g_{\\text{Mars}}/g_{\\text{earth}}",
+          "unit": "",
+          "decimals": 3,
+          "short": "g ratio"
+        },
+        {
+          "key": "g",
+          "label": "Gravity on earth",
+          "symbol": "g",
+          "unit": "m/s²",
+          "decimals": 2,
+          "short": "g"
+        },
+        {
+          "key": "v0",
+          "label": "Jump speed (for the graph only)",
+          "symbol": "v_0",
+          "unit": "m/s",
+          "decimals": 1,
+          "short": "v₀"
+        },
+        {
+          "key": "angle",
+          "label": "Takeoff angle (for the graph only)",
+          "symbol": "\\theta",
+          "unit": "°",
+          "decimals": 1,
+          "short": "θ"
+        }
+      ],
+      "defaults": {
+        "gRatio": 0.379,
+        "g": 9.8,
+        "v0": 8,
+        "angle": 30
+      },
+      "asks": [
+        "Time in the air on Mars",
+        "Maximum height on Mars",
+        "Horizontal distance on Mars"
+      ],
+      "find": [
+        "timeRatio",
+        "heightRatio",
+        "distanceRatio"
+      ]
+    },
+    {
+      "code": "3.49",
+      "number": 49,
+      "title": "Dynamite!",
+      "level": "Intermediate",
+      "category": "Projectile motion",
+      "type": "projectile",
+      "mode": "maxRangeSpeed",
+      "ready": true,
+      "summary": "A demolition crew blows an old building apart with dynamite. Debris flies off in all directions and is found as far as a certain distance from the explosion. Estimate the greatest speed at which the debris was thrown outward.",
+      "note": "Assumptions: no air resistance, the debris starts at ground level, and the farthest pieces were thrown at 45°, the angle that gives the greatest range.",
+      "bookText": "",
+      "fields": [
+        {
+          "key": "Rmax",
+          "label": "Greatest distance from the explosion",
+          "symbol": "R_{\\max}",
+          "unit": "m",
+          "decimals": 1,
+          "short": "R"
+        },
+        {
+          "key": "g",
+          "label": "Gravitational acceleration",
+          "symbol": "g",
+          "unit": "m/s²",
+          "decimals": 2,
+          "short": "g"
+        }
+      ],
+      "defaults": {
+        "Rmax": 50,
+        "g": 9.8
+      },
+      "asks": [
+        "Maximum speed at which the debris was blown outward"
+      ],
+      "find": [
+        "launchSpeed"
+      ]
+    },
+    {
+      "code": "3.50",
+      "number": 50,
+      "title": "Problem 3.50",
+      "level": "",
+      "category": "Coming soon",
+      "type": "",
+      "mode": "",
+      "ready": false,
+      "summary": "",
+      "note": "",
+      "bookText": "",
+      "fields": [],
+      "defaults": {},
+      "asks": [],
+      "find": []
+    }
+  ]
+}

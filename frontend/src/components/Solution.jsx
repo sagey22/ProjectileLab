@@ -25,7 +25,7 @@ export default function Solution({ data }) {
         {data.find.map((f) => (
           <li key={f.key}>
             <Latex tex={f.symbol} />
-            <span className="pp-muted"> {f.label} ({f.unit})</span>
+            <span className="pp-muted"> {f.label}{f.unit ? ` (${f.unit})` : ''}</span>
           </li>
         ))}
       </ul>

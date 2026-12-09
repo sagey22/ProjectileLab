@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react'
-import { projectileFields } from '../data/problems'
 import { solveProblem } from '../api'
 import Latex from '../components/Latex'
 import Solution from '../components/Solution'
@@ -9,7 +8,7 @@ const MAX_PINS = 3
 
 function startingValues(problem) {
   const values = {}
-  projectileFields.forEach((f) => {
+  problem.fields.forEach((f) => {
     values[f.key] = Number(problem.defaults[f.key]).toFixed(f.decimals)
   })
   return values
@@ -19,11 +18,9 @@ function sameNumber(a, b) {
   return Number(a) === Number(b)
 }
 
-// A short name for a run, built from its inputs, e.g. "50 m/s at 60°, from 0 m".
-function runLabel(nums) {
-  const from = nums.h0 > 0 ? `, from ${nums.h0} m` : ''
-  const gravity = nums.g !== 9.8 ? `, g = ${nums.g}` : ''
-  return `${nums.v0} m/s at ${nums.angle}°${from}${gravity}`
+// A short name for a run, built from its inputs, e.g. "v₀ = 50, θ = 60, y₀ = 0".
+function runLabel(problem, nums) {
+  return problem.fields.map((f) => `${f.short} = ${nums[f.key]}`).join(', ')
 }
 
 export default function ProblemPage({ problem, onBack }) {
@@ -33,12 +30,14 @@ export default function ProblemPage({ problem, onBack }) {
   const [loading, setLoading] = useState(false)
   const [run, setRun] = useState(null) // latest successful result: { data, inputs, label }
   const [pins, setPins] = useState([])
+  const [status, setStatus] = useState({ completed: Boolean(problem.completed), attempts: problem.attempts || 0 })
+  const [lastOriginal, setLastOriginal] = useState(null) // did the latest run use the original values?
   const requestId = useRef(0)
   const pinId = useRef(0)
 
   // The shown results are "outdated" when the fields differ from the inputs that were solved.
   const stale =
-    run !== null && projectileFields.some((f) => !sameNumber(values[f.key], run.inputs[f.key]))
+    run !== null && problem.fields.some((f) => !sameNumber(values[f.key], run.inputs[f.key]))
 
   function changeValue(key, text) {
     setValues((old) => ({ ...old, [key]: text }))
@@ -55,7 +54,7 @@ export default function ProblemPage({ problem, onBack }) {
     // The browser only checks for empty or non-numeric text. The C++ backend checks the ranges.
     const errors = {}
     const nums = {}
-    projectileFields.forEach((f) => {
+    problem.fields.forEach((f) => {
       const text = values[f.key].trim()
       const n = Number(text)
       if (text === '' || Number.isNaN(n)) errors[f.key] = 'Enter a number.'
@@ -71,12 +70,17 @@ export default function ProblemPage({ problem, onBack }) {
     setLoading(true)
     setMessage('')
     setFieldErrors({})
-    const result = await solveProblem(problem.type, nums, problem.find)
+    const result = await solveProblem(problem.type, problem.mode, nums, problem.find, problem.code)
     if (id !== requestId.current) return
     setLoading(false)
 
     if (result.ok) {
-      setRun({ data: result.data, inputs: { ...values }, label: runLabel(nums) })
+      setRun({ data: result.data, inputs: { ...values }, label: runLabel(problem, nums) })
+      const saved = result.data.progress
+      if (saved) {
+        setStatus({ completed: saved.completed, attempts: saved.attempts })
+        setLastOriginal(saved.original)
+      }
     } else {
       setFieldErrors(result.errors || {})
       setMessage(result.message || '')
@@ -107,6 +111,11 @@ export default function ProblemPage({ problem, onBack }) {
           <span className="pp-code">{problem.code}</span>
           <h2>{problem.title}</h2>
           <span className={`level ${problem.level.toLowerCase()}`}>{problem.level}</span>
+          {status.completed ? (
+            <span className="status-tag status-done">✓ Completed</span>
+          ) : (
+            status.attempts > 0 && <span className="status-tag status-tried">In progress</span>
+          )}
         </div>
         <p>{problem.summary}</p>
         {problem.bookText && <blockquote className="pp-book">{problem.bookText}</blockquote>}
@@ -123,7 +132,7 @@ export default function ProblemPage({ problem, onBack }) {
         <section className="pp-card">
           <h3>Inputs</h3>
           <p className="pp-muted pp-small">Change any value, then press Generate Answer.</p>
-          {projectileFields.map((f) => (
+          {problem.fields.map((f) => (
             <div className="pp-field" key={f.key}>
               <label htmlFor={`in-${f.key}`}>
                 <span>{f.label}</span>
@@ -138,12 +147,19 @@ export default function ProblemPage({ problem, onBack }) {
                   onChange={(e) => changeValue(f.key, e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && generate()}
                 />
-                <span className="pp-unit">{f.unit}</span>
+                {f.unit && <span className="pp-unit">{f.unit}</span>}
               </div>
               {fieldErrors[f.key] && <p className="pp-error">{fieldErrors[f.key]}</p>}
             </div>
           ))}
           {message && <p className="pp-error pp-banner">{message}</p>}
+          {run && !stale && lastOriginal !== null && (
+            <p className={`pp-hint ${lastOriginal ? 'pp-hint-ok' : ''}`}>
+              {lastOriginal
+                ? '✓ These are the problem’s original values, so this run counts toward completing it.'
+                : 'These values differ from the problem, so this run does not count toward completion. Use “Reset to problem values” and generate again to complete it.'}
+            </p>
+          )}
           <div className="pp-buttons">
             <button className="primary-button" onClick={generate} disabled={loading}>
               {loading ? 'Calculating...' : 'Generate Answer'}
@@ -208,7 +224,7 @@ export default function ProblemPage({ problem, onBack }) {
               <tbody>
                 {run.data.given.map((g, row) => (
                   <tr key={g.key} className="pp-input-row">
-                    <td><Latex tex={g.symbol} /> ({g.unit})</td>
+                    <td><Latex tex={g.symbol} />{g.unit ? ` (${g.unit})` : ''}</td>
                     {compareColumns.map((c) => {
                       const mine = c.data.given[row]
                       const changed = !sameNumber(mine.value, g.value)
@@ -218,7 +234,7 @@ export default function ProblemPage({ problem, onBack }) {
                 ))}
                 {run.data.find.map((f) => (
                   <tr key={f.key}>
-                    <td>{f.label} ({f.unit})</td>
+                    <td>{f.label}{f.unit ? ` (${f.unit})` : ''}</td>
                     {compareColumns.map((c) => (
                       <td key={c.label}><strong>{c.data.results[f.key].display}</strong></td>
                     ))}

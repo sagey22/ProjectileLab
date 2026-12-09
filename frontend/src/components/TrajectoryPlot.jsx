@@ -25,25 +25,66 @@ export default function TrajectoryPlot({ runs, stale }) {
     })
   })
 
+  // Extra lines from the backend (the monkey falling, the incline, the same jump on earth...).
+  const extraColors = ['#7a8b83', '#3b6fd1']
+  ;(current.extras || []).forEach((extra, i) => {
+    const isIncline = extra.label === 'Incline'
+    data.push({
+      x: extra.x,
+      y: extra.y,
+      mode: 'lines',
+      name: extra.label,
+      line: isIncline
+        ? { color: '#173b35', width: 4 }
+        : { color: extraColors[i % extraColors.length], width: 2, dash: 'dot' },
+      hovertemplate: 'x = %{x:.2f} m<br>y = %{y:.2f} m<extra>' + extra.label + '</extra>',
+    })
+  })
+
   data.push({
     x: current.x,
     y: current.y,
     mode: 'lines',
-    name: runs[0].label,
+    name: current.mainLabel ? `Current: ${current.mainLabel}` : runs[0].label,
     line: { color: RUN_COLORS[0], width: 3 },
     hovertemplate: 'x = %{x:.2f} m<br>y = %{y:.2f} m<extra></extra>',
   })
 
+  const keyPoints = [{ ...current.launch, text: 'Launch', pos: 'top right' }]
+  if (current.showPeak !== false) keyPoints.push({ ...current.peak, text: 'Highest point', pos: 'top center' })
+  keyPoints.push({ ...current.landing, text: current.endLabel || 'Landing', pos: 'top left' })
   data.push({
-    x: [current.launch.x, current.peak.x, current.landing.x],
-    y: [current.launch.y, current.peak.y, current.landing.y],
+    x: keyPoints.map((p) => p.x),
+    y: keyPoints.map((p) => p.y),
     mode: 'markers+text',
     name: 'Key points',
-    text: ['Launch', 'Highest point', 'Landing'],
-    textposition: ['top right', 'top center', 'top left'],
+    text: keyPoints.map((p) => p.text),
+    textposition: keyPoints.map((p) => p.pos),
     marker: { color: '#173b35', size: 9 },
     hovertemplate: '%{text}<br>x = %{x:.2f} m<br>y = %{y:.2f} m<extra></extra>',
   })
+
+  // Right-most x on the graph, so labels near that edge can be placed to the left of their point.
+  const rightEdge = Math.max(
+    ...current.x,
+    ...(current.extras || []).flatMap((e) => e.x),
+    current.landing.x,
+    1e-9,
+  )
+
+  // Extra points the problem asks about (for example the two times at a target height).
+  if (current.marks && current.marks.length > 0) {
+    data.push({
+      x: current.marks.map((m) => m.x),
+      y: current.marks.map((m) => m.y),
+      mode: 'markers+text',
+      name: 'Points of interest',
+      text: current.marks.map((m) => m.label),
+      textposition: current.marks.map((m) => (m.x > 0.8 * rightEdge ? 'top left' : 'top center')),
+      marker: { color: '#c0392b', size: 10, symbol: 'diamond' },
+      hovertemplate: '%{text}<br>x = %{x:.2f} m<br>y = %{y:.2f} m<extra></extra>',
+    })
+  }
 
   // Arrows for the launch velocity components. Their length is only for display.
   const span = Math.max(current.landing.x, current.peak.y, 1)
